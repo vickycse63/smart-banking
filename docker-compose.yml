@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: smartbank
+      MYSQL_USER: smartbank
+      MYSQL_PASSWORD: change-me
+      MYSQL_ROOT_PASSWORD: root-change-me
+    ports: ["3306:3306"]
+    volumes: ["smartbank_mysql:/var/lib/mysql"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://smartbank:change-me@mysql:3306/smartbank
+      JWT_SECRET_KEY: replace-in-production
+    ports: ["8000:8000"]
+    depends_on: [mysql]
+volumes:
+  smartbank_mysql:
